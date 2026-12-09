@@ -21,14 +21,14 @@ const startServer = async() => {
         1})
 
         const shutdown = async (signal) => {
-            console.log(`${signal} received. shutttinf donw server`)
+            console.log(`${signal} received. shuttting down server`)
 
             server.close(async  () => {
                 try{
                     await disconnectDB()
                     process.exit(0);
 
-                }catch (error){
+                }catch(error){
                     console.error(`Error while disconnecting DB : ${error.message}`)
                     process.exit(1);
                 }
