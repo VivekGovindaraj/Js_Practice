@@ -2,6 +2,9 @@ import express from "express";
 import cors from "cors";
 import helmet from "helmet";
 import morgan from "morgan";
+import notFound from "./middlewares/notFound.js";
+import errorMiddleware from "./middlewares/error.js";
+
 
 const app = express();
 
@@ -10,9 +13,13 @@ app.use(helmet());
 app.use(express.json({limit:"10mb"}));
 app.use(express.urlencoded({ extended: true }));
 app.use(cors({
-    
+    origin:process.env.CLIENT_URL,
     credentials: true,
 }))
+
+if(process.env.NODE_ENV === "development"){
+    app.use(morgan('dev'))
+}
 
 
 app.get("/",(req,res) => {
@@ -28,5 +35,8 @@ app.get("/api/v1/health", (req,res) => {
     status:"Success",
     meassage:"Im your Creator IQ .. Server is running !!!"
 })})
+
+app.use(notFound)
+app.use(errorMiddleware);
 
 export default app;
