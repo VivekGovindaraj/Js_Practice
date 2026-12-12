@@ -47,3 +47,12 @@ export const login = asyncHanlder( async(req, res, next) => {
         }
     })
 })
+
+
+export const getprofile = asyncHanlder(async (req, res, next) => {
+
+    res.json({
+        success:true,
+        user: req.user
+    })
+})

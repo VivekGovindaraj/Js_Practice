@@ -63,3 +63,44 @@ export const refreshUserToken = async (refreshToken) => {
     }
 
 }
+
+
+
+export const logoutUser = async(refreshToken) => {
+
+    if(!refreshToken){
+        throw new ErrorHandler(401, 'RefreshToken requried')
+    }
+
+    let decode;
+
+    try {
+        decode = verifyRefreshToken(refreshToken)
+    } catch{
+        throw new ErrorHandler(401, 'Invalid or expired refresh token')
+    }
+    const refreshTokenHash = hashRefreshToken(refreshToken)
+    const session =await Session.findOneAndUpdate({
+        user: decode.id,
+        refreshTokenHash,
+        revokedAt: null,
+        expiresAt: {$gt : new Date()}
+    },
+    {
+        $set : {
+            revokedAt: new Date()
+        }
+    },{
+        returnDocument:true
+    }
+    )
+
+
+    if(!session){
+        throw new ErrorHandler(401, 'Invalid or Expired session')
+    }
+
+    return {
+        success:true
+    }
+}

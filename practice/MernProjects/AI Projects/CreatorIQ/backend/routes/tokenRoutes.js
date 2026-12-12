@@ -1,9 +1,11 @@
 import { Router } from "express";
-import { refreshToken } from "../controllers/tokenController.js";
+import { logout, refreshToken } from "../controllers/tokenController.js";
 
 const router = Router();
 
-router.post('/refresh', refreshToken);
+router
+.post('/refresh', refreshToken)
+.post('/logout', logout)
 
 export default router
 
