@@ -28,13 +28,21 @@ export const registerUser = async(user) => {
 }
 
 export const loginUser = async ({email,password}) => {
+
+    if (!email || !password) {
+        throw new ErrorHandler(400, "Email and password are required");
+    } 
     const user = await User.findOne({email}).select('+password');
 
     if(!user){
         throw new ErrorHandler(401, 'Invalid User and password')
     }
 
-    const isPasswordValid = comparePassword(password, user.password)
+    if(!user.isActive){
+        throw new ErrorHandler(403, 'Your Account is InActive. Please contact support.')
+    }
+
+    const isPasswordValid = await comparePassword(password, user.password)
 
     if(!isPasswordValid){
         throw new ErrorHandler(401, 'Invalid User and Password')

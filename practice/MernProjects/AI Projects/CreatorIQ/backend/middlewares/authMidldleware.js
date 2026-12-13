@@ -26,6 +26,9 @@ export const protect = async (req, res, next) => {
         throw new  ErrorHandler(401,'User Not Found, Please login')
     }
 
+    if(!user.isActive){
+        throw new ErrorHandler(403, 'Your Account is InActive. Please contact support.')
+    }
 
     req.user = user
 

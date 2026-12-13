@@ -1,7 +1,7 @@
 import { registerUser, loginUser } from "../services/authSeverice.js";
-import asyncHanlder from '../utils/asyncHandler.js'
+import asyncHandler from '../utils/asyncHandler.js'
 
-export const register = asyncHanlder( async (req, res, next) => {
+export const register = asyncHandler( async (req, res, next) => {
     const user = await registerUser(req.body)
 
     res.status(201).json({
@@ -15,7 +15,7 @@ export const register = asyncHanlder( async (req, res, next) => {
     })
 })
 
-export const login = asyncHanlder( async(req, res, next) => {
+export const login = asyncHandler( async(req, res, next) => {
 
     const {user, accessToken, refreshToken} = await loginUser(req.body);
 
@@ -49,10 +49,3 @@ export const login = asyncHanlder( async(req, res, next) => {
 })
 
 
-export const getprofile = asyncHanlder(async (req, res, next) => {
-
-    res.json({
-        success:true,
-        user: req.user
-    })
-})

@@ -1,8 +1,8 @@
 import { logoutUser, refreshUserToken } from "../services/tokenService.js";
-import asyncHanlder from "../utils/asyncHandler.js";
+import asyncHandler from "../utils/asyncHandler.js";
 
 
-export  const refreshToken = asyncHanlder( async (req,res,next) => {
+export  const refreshToken = asyncHandler( async (req,res,next) => {
 
     const refreshToken = req.cookies?.refreshToken
 
@@ -32,7 +32,7 @@ export  const refreshToken = asyncHanlder( async (req,res,next) => {
 })
 
 
-export const logout = asyncHanlder(async (req,res,next) => {
+export const logout = asyncHandler(async (req,res,next) => {
 
     let refreshToken = req.cookies?.refreshToken
 

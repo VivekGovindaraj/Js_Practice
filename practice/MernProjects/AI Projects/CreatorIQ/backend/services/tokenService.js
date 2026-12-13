@@ -31,6 +31,10 @@ export const refreshUserToken = async (refreshToken) => {
         throw new ErrorHandler(401, 'Invalid or expired session')
     }
 
+    if(!session.user.isActive){
+         throw new ErrorHandler(403, "Your account is InActive.");
+    }
+
     const newAccessToken = generateAccessToken(session.user)
     const newRefreshToken = generateRefreshToken(session.user)
 
