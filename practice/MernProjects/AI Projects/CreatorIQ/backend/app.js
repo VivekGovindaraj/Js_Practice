@@ -7,6 +7,7 @@ import errorMiddleware from "./middlewares/error.js";
 import authRoutes from "./routes/authRouter.js";
 import tokenRoutes from './routes/tokenRoutes.js'
 import userRoutes from './routes/userRoutes.js'
+import adminRoutes from './routes/adminRoutes.js'
 import cookieParser from "cookie-parser";
 
 
@@ -26,6 +27,7 @@ app.use(cors({
 app.use('/api/v1/auth', authRoutes)
 app.use('/api/v1/auth', tokenRoutes)
 app.use('/api/v1/user', userRoutes)
+app.use('/api/v1/admin', adminRoutes)
 
 if(process.env.NODE_ENV === "development"){
     app.use(morgan('dev'))

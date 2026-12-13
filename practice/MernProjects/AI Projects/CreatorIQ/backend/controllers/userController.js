@@ -6,7 +6,7 @@ export const getProfile = asyncHandler( async (req, res, next) => {
     return res.status(200).json({
         success:true,
         message: "User Profile Fetched Succesfully",
-        user: req.user
+        data: req.user
     })
 })
 
@@ -18,7 +18,7 @@ export const updateProfile = asyncHandler( async (req,res,next) => {
     return res.status(200).json({
         success:true,
         message: "User profile data updated successfully",
-        updatedUser
+        data:updatedUser
     })
 })
 

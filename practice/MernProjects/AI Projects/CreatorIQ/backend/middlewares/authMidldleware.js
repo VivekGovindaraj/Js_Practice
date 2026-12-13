@@ -29,6 +29,9 @@ export const protect = async (req, res, next) => {
     if(!user.isActive){
         throw new ErrorHandler(403, 'Your Account is InActive. Please contact support.')
     }
+    if (user.deletedAt) {
+    throw new ErrorHandler(403, "Your account has been deleted.");
+    }
 
     req.user = user
 

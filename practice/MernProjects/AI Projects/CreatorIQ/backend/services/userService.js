@@ -29,6 +29,9 @@ export const changePasswordService =  async (userId,currentPassword, newPassword
         throw new ErrorHandler(404, "User Not Found")
     }
 
+    if(!user.isActive){
+         throw new ErrorHandler(403, "Your account is InActive.");
+    }
     const isCurrentPasswordMatched = await comparePassword(currentPassword, user.password)
 
     if(!isCurrentPasswordMatched){

@@ -38,9 +38,14 @@ export const loginUser = async ({email,password}) => {
         throw new ErrorHandler(401, 'Invalid User and password')
     }
 
+    if (user.deletedAt) {
+    throw new ErrorHandler(403, "Your account has been deleted.");
+    }  
     if(!user.isActive){
         throw new ErrorHandler(403, 'Your Account is InActive. Please contact support.')
     }
+
+    
 
     const isPasswordValid = await comparePassword(password, user.password)
 
