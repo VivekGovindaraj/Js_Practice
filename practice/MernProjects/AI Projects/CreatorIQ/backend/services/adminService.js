@@ -3,14 +3,34 @@ import User from "../models/User.js";
 import ErrorHandler from "../utils/errorHandler.js";
 
 
-export const getAllUserService = async () => {
-    const users = await User.find().select('-password')
+export const getAllUserService = async (page,limit) => {
+    const skip = (page -1) * limit;
+    const filter = {
+    deletedAt: null
+    };
+
+
+    const [users, totalUsers] = await Promise.all([
+        User.find(filter).select('-password').sort({createdAt: -1}).skip(skip).limit(limit),
+        User.countDocuments(filter)
+    ] )
+
+
+    const totalPages = Math.ceil(totalUsers/limit)
 
     if(!users){
         throw new ErrorHandler(404, 'No Users available')
     }
 
-    return users;
+    return {
+        users,
+        totalUsers,
+        totalPages,
+        currentPage: page,
+        hasNextPage : page < totalPages,
+        hasPreviousPage: page > 1
+
+    };
 }
 
 export const getUserService = async (userId) => {
@@ -122,4 +142,109 @@ export const deleteUserByAdminService = async (userId, adminId) =>{
 
     return user;
 
+}
+
+export const restoreDeletedUserService = async (userId, adminId) => {
+   const user = await User.findById(userId);
+
+    if(!user || !user.deletedAt){
+        throw new ErrorHandler(404, 'Deleted User  Not found.')
+    }
+
+    if(user._id.toString() === adminId.toString()){
+        throw new ErrorHandler(403, "You cannot update your own account")
+    }
+
+    user.isActive = true;
+    user.deletedAt = null;
+
+    await user.save();
+
+    return user;
+}
+
+
+export const getDeletedUsersService = async(page, limit) => {
+
+    const skip = (page - 1) * limit;
+    const filter = {
+        deletedAt: { $ne: null }
+    }
+      const [users, totalUsers] = await Promise.all([ 
+        User.find(filter).select("-password").sort({createdAt:-1}).skip(skip).limit(limit),
+        User.countDocuments(filter)
+    ])
+      
+     const totalPages = Math.ceil( totalUsers/limit)
+
+     if(!users){
+        throw new ErrorHandler(404, "No delted users found")
+     }
+
+    return { 
+        users,
+        totalUsers,
+        totalPages,
+        currentPage:page,
+        hasNextPage : page < totalPages,
+        hasPreviousPage: page > 1
+
+    }
+
+}
+
+export const getInActiveUsersService = async (page,limit) => {
+
+    const skip = (page -1) * limit;
+     const filter = {
+        isActive:false,
+        deletedAt:null
+    }
+
+    const [users, totalUsers] = await Promise.all([
+        User.find(filter).select("-password").sort({createdAt:-1}).skip(skip).limit(limit),
+        User.countDocuments(filter)
+    ])
+
+    if(users.length===0 ){
+        throw new ErrorHandler(404, "No Inactive Users")
+    }
+    const totalPages = Math.ceil(totalUsers/limit)
+
+    return {
+        users,
+        totalUsers,
+        totalPages,
+        currentPage:page,
+        hasNextPage : page < totalPages,
+        hasPreviousPage: page> 1
+    }
+}
+
+export const getActiveUsersService = async (page,limit) => {
+
+    const skip = (page -1) * limit;
+     const filter = {
+        isActive:true,
+        deletedAt:null
+    }
+
+    const [users, totalUsers] = await Promise.all([
+        User.find(filter).select("-password").sort({createdAt:-1}).skip(skip).limit(limit),
+        User.countDocuments(filter)
+    ])
+
+    if(users.length===0 ){
+        throw new ErrorHandler(404, "No Active Users")
+    }
+    const totalPages = Math.ceil(totalUsers/limit)
+
+    return {
+        users,
+        totalUsers,
+        totalPages,
+        currentPage:page,
+        hasNextPage : page < totalPages,
+        hasPreviousPage: page> 1
+    }
 }

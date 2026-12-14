@@ -6,7 +6,7 @@ const errorMiddleware = (err, req, res, next) => {
 
     if(err.name === "CastError"){
 
-        error = new ErrorHandler(404, `Resource not found ${err.path}`)
+        error = new ErrorHandler(400,`Invalid ID format for ${err.path}`);
     }
 
     if(err.name === "ValidationError"){
