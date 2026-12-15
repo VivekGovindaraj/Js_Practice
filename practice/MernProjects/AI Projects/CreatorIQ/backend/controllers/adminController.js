@@ -1,6 +1,11 @@
 import { getUserService,  getAllUserService, 
      getInActiveUsersService, getActiveUsersService,  getDeletedUsersService, deleteUserByAdminService,
-     restoreDeletedUserService, updateUserByAdminService } from "../services/adminService.js";
+     restoreDeletedUserService, updateUserByAdminService, 
+     getUserStatsService,
+     getUserActivityStatsService,
+     getUserAcitveSessionService,
+     revokeUserSessionService,
+     revokeAllUserSessionsService} from "../services/adminService.js";
 import asyncHandler from "../utils/asyncHandler.js";
 
 export const getAllUser = asyncHandler(async (req,res, next) => {
@@ -137,4 +142,58 @@ export const getActiveUsers = asyncHandler(async (req,res,next) => {
         }
     })
 
+})
+
+export const getUserStats = asyncHandler( async(req,res,next) => {
+    const  stats = await getUserStatsService();
+
+    return res.status(200).json({
+        success:true,
+        message:"User Stats Fetched Successfully",
+        data:stats
+    })
+})
+
+export const getUserActivityStats = asyncHandler(async(req,res,next) => {
+    const stats = await getUserActivityStatsService()
+
+    res.status(200).json({
+        success:true,
+        message:"Users Activity Stats Fetched Successfully",
+        data:stats
+    })
+})
+
+export const getUserActiveSession = asyncHandler(async (req, res,next) => {
+
+    const session = await getUserAcitveSessionService(req.params.id)
+
+    res.status(200).json({
+        success:true,
+        message:"User Active Session fetched succesfully",
+        results: session.length,
+        data: session
+    })
+})
+
+export  const revokeUserSession = asyncHandler(async(req, res,next) => {
+
+    const session = await revokeUserSessionService(req.params.id, req.params.sessionId)
+
+    res.status(200).json({
+        success:true,
+        message:"User Session revoked Succesfully",
+        data: session
+    })
+})
+
+export const revokeAllUserSessions = asyncHandler(async (req,res,next) => {
+
+    const results = await revokeAllUserSessionsService(req.params.id)
+
+    res.status(200).json({
+        success:true,
+        message:"User's All sessions revoked Succesfully.",
+        data:results
+    })
 })

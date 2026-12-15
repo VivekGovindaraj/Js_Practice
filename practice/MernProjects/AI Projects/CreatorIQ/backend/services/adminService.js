@@ -3,6 +3,7 @@ import User from "../models/User.js";
 import ErrorHandler from "../utils/errorHandler.js";
 
 
+
 export const getAllUserService = async (page,limit) => {
     const skip = (page -1) * limit;
     const filter = {
@@ -247,4 +248,234 @@ export const getActiveUsersService = async (page,limit) => {
         hasNextPage : page < totalPages,
         hasPreviousPage: page> 1
     }
+}
+
+export const getUserStatsService = async () => {
+    const stats = await User.aggregate([
+        {
+            $group: {
+                _id:null,
+                totalUsers : {
+                    $sum :{
+                        $cond:[
+                            {$eq: ["$deletedAt",null]},
+                            1,
+                            0
+                        ],
+                       
+                    }
+                },
+                activeUsers:{
+                   
+                    $sum:{
+                        $cond:[
+                            {
+                                $and:[
+                                    {$eq:['$isActive', true]},
+                                    {$eq:["$deletedAt", null]}
+                                ]
+                            },
+                            1,
+                            0
+                        ]
+                    }
+                },
+                inActiveUsers:{
+                    $sum:{
+                        $cond:[
+                            {
+                                $and:[
+                                    {$eq:["$isActive", false]},
+                                    {$eq:["$deletedAt", null]}
+                                ]
+                            },
+                            1,0
+                        ]
+                    }
+                },
+                deletedUsers:{
+                    $sum:{
+                        $cond:[
+                            {
+                                $ne:['$deletedAt', null]
+                            },
+                            1,0
+                        ]
+                    }
+                },
+               adminCount: {
+                    $sum: {
+                        $cond: [
+                            {
+                                $and: [
+                                    { $eq: ["$role", "admin"] },
+                                    {
+                                        $eq: [
+                                            { $ifNull: ["$deletedAt", null] },
+                                            null
+                                        ]
+                                    }
+                                ]
+                            },
+                            1,
+                            0
+                        ]
+                    }
+                },
+                userCount:{
+                    $sum:{
+                        $cond:[
+                            {
+                                $and:[
+                                    {$eq:["$role", "user"]},
+                                    {$eq:["$deletedAt", null]}
+                                    
+                                ]
+                            },
+                            1,
+                            0
+                        ]
+                    }
+                }
+
+
+
+
+            }
+        }
+    ])
+
+    return stats[0] || {
+        totalUsers :0,
+        activeUsers:0,
+        inActiveUsers:0,
+        deletedUsers:0,
+        adminCount:0,
+        userCount:0
+    }
+}
+
+
+export const getUserActivityStatsService = async () => {
+
+    const now = new Date();
+
+    const startOfDay = new Date(now);
+    startOfDay.setHours(0, 0, 0, 0);
+
+    const startOfWeek = new Date(now);
+    const day = startOfWeek.getDay();
+    const diff = day === 0 ? 6 : day - 1;
+
+    startOfWeek.setDate(startOfWeek.getDate() - diff);
+    startOfWeek.setHours(0, 0, 0, 0);
+
+    const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const stats = await User.aggregate([
+        {
+            $match:{
+                deletedAt:null
+            }
+        },{
+            $group:{
+                _id:null,
+                todayRegistarations :{
+                    $sum:{
+                        $cond:[
+                            {
+                                $gte:["$createdAt", startOfDay]
+                            },
+                            1,0
+                        ]
+                    }
+                },
+                weeklyRegistartion :{
+                    $sum:{
+                        $cond:[
+                            {
+                                $gte:[
+                                    "$createdAt", startOfWeek
+                                ]
+                            },
+                            1,0
+                        ]
+                    }
+                },
+                monthlyRegistaration:{
+                    $sum:{
+                        $cond:[
+                            {
+                                $gte:[
+                                    "$createdAt", startOfMonth
+                                ]
+                            },
+                            1,0
+                        ]
+                    }
+                }
+
+            }
+        }
+    ])
+
+    return  stats[0] || {
+        _id:null,
+        todayRegistarations:0,
+        weeklyRegistartion:0,
+        monthlyRegistaration:0
+    }
+}
+
+
+export const getUserAcitveSessionService = async (userId) => {
+
+    const session = await Session.find({
+        user:userId,
+        revokedAt:null,
+        expiresAt: {$gt : new Date()}
+
+    }).select("-refreshTokenHash")
+
+    return session;
+}
+
+export const revokeUserSessionService = async (userId, sessionId) => {
+
+    const session = await Session.findOne({
+        _id:sessionId,
+         user:userId,
+        revokedAt:null,
+        expiresAt: {$gt: new Date()} 
+    })
+
+    if(!session){
+        throw new ErrorHandler(404, "Session not available")
+    }
+
+    session.revokedAt = new Date();
+    await session.save()
+
+    return session;
+}
+
+
+export const revokeAllUserSessionsService  = async (userId) => {
+
+    const results = await Session.updateMany({
+        user:userId,
+        revokedAt:null,
+        expiresAt: {$gt : new Date()}
+    }, {
+        $set:{
+            revokedAt: new Date()
+        }
+    })
+
+    return {
+        matchedSessions : results.matchedCount,
+        revokedSessions: results.modifedCount
+    }
+
+
 }
