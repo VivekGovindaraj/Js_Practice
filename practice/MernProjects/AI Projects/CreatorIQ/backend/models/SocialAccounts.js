@@ -43,7 +43,21 @@ const socialAccountSchema  = new mongoose.Schema({
     lastSyncedAt: {
       type: Date,
       default: null,
-    }
+    },
+    accessToken: {
+    type: String,
+    select: false,
+    default: null,
+  },
+  refreshToken: {
+    type: String,
+    select: false,
+    default: null,
+  },
+  tokenExpiresAt: {
+    type: Date,
+    default: null,
+  }
 },
 {
     timestamps: true
