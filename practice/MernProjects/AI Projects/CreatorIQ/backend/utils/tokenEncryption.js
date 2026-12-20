@@ -26,18 +26,18 @@ export const  encryptToken = (token) => {
 }
 
 export const decryptToken = (encryptedData) => {
-    const [iv, authTag, encrypted] = encryptedData.split(":");
+  const [iv, authTag, encrypted] = encryptedData.split(":");
 
-    const decipher= crypto.createDecipheriv(
-        "aes-256-gcm",
-        ENCRYPTION_KEY,
-        Buffer.from(iv, "base64")
-    )
+  const decipher = crypto.createDecipheriv(
+    "aes-256-gcm",
+    ENCRYPTION_KEY,
+    Buffer.from(iv, "base64")
+  );
 
-    decipher.setAuthTag(Buffer.from(authTag, "base64"));
-    let decrypted = decipher.update(encrypted, "base64", 'utf8')
-    decrypted += decipher.final("utf8");
+  decipher.setAuthTag(Buffer.from(authTag, "base64"));
 
-    return decrypted;
+  let decrypted = decipher.update(encrypted, "base64", "utf8");
+  decrypted += decipher.final("utf8");
 
-}
+  return decrypted;
+};

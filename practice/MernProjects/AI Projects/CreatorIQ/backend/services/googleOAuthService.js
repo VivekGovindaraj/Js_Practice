@@ -30,6 +30,7 @@ export const generateGoogleAuthUrl = async(userId)=> {
 
     const authurl = googleOAuthClient.generateAuthUrl({
         access_type : "offline",
+        prompt:"consent",
         scope: [
             "https://www.googleapis.com/auth/youtube.readonly",
             "https://www.googleapis.com/auth/yt-analytics.readonly"

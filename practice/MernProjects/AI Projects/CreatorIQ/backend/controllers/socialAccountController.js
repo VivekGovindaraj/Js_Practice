@@ -1,4 +1,6 @@
 import { generateGoogleAuthUrl, handleGoogleOAuthCallback } from "../services/googleOAuthService.js";
+import { saveYouTubeAccountService } from "../services/socialAccountService.js";
+import { getYouTubeChannelDetails } from "../services/youtubeService.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ErrorHandler from "../utils/errorHandler.js";
 
@@ -14,14 +16,24 @@ export const youtubeCallback = asyncHandler(async (req,res) => {
 
     if(error){
         throw new ErrorHandler(400, "Google authorization was denied")
-
     }
 
     const result = await handleGoogleOAuthCallback(code,state)
 
+    const channelDetails = await getYouTubeChannelDetails(result.tokens?.access_token)
+
+    const account = await saveYouTubeAccountService(result.userId, channelDetails, result.tokens)
+
     res.status(200).json({
         success:true,
         message:"Google authorization successfull",
-        userId:result.userId
+        userId:result.userId,
+        channel:channelDetails,
+        account: {
+            platform: account.platform,
+            accountName: account.accountName,
+            userName: account.userName,
+            status: account.status,
+        }
     })
 })

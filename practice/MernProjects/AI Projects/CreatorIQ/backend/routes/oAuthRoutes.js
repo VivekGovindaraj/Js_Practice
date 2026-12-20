@@ -1,6 +1,6 @@
 import {Router} from 'express'
 import { protect } from '../middlewares/authMidldleware.js';
-import { connectYouTube, youtubeCallback } from '../controllers/socailAccountController.js';
+import { connectYouTube, youtubeCallback } from '../controllers/socialAccountController.js';
 
 
 const router = Router();
