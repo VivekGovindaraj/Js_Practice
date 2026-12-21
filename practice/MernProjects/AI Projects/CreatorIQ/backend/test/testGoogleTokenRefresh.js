@@ -16,23 +16,22 @@ console.log(
 
 const mongoose = (await import("mongoose")).default;
 
-const { refreshGoogleAccessToken } = await import(
-  "../services/googleTokenService.js"
-);
+const {
+  getValidGoogleAccessTokenService
+} = await import("../services/googleTokenService.js");
 
 await mongoose.connect(process.env.MONGODB_URI);
 
 try {
   const accountId = "6b281e6c24d2d89b5d30f8cb";
+  const userId = "6b1e86c637b47f3fd7d4b343"
 
-  const account = await refreshGoogleAccessToken(accountId);
+  const accessToken = await getValidGoogleAccessTokenService(accountId,userId);
 
-  console.log("Google token refresh successful!");
-  console.log("Account:", account.accountName);
-  console.log("Status:", account.status);
-  console.log("Token expiry:", account.tokenExpiresAt);
+  console.log("Valid Google access token retrieved:", Boolean(accessToken));
+
 } catch (error) {
-  console.error("Refresh failed:", error.message);
+  console.error("Test failed:", error.message);
 } finally {
   await mongoose.disconnect();
 }

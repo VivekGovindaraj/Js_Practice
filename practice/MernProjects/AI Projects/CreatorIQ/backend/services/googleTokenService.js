@@ -4,8 +4,11 @@ import ErrorHandler from "../utils/errorHandler.js";
 import { encryptToken, decryptToken } from "../utils/tokenEncryption.js";
 
 
-export const refreshGoogleAccessToken = async (accountId) => {
-    const account = await SocialAccount.findById(accountId).select("+refreshToken");
+export const refreshGoogleAccessToken = async (accountId, userId) => {
+    const account = await SocialAccount.findOne({
+        _id:accountId,
+        userId
+    }).select("+refreshToken");
 
     if(!account){
         throw new ErrorHandler(404, "Connected Social account not found")
@@ -62,5 +65,32 @@ export const refreshGoogleAccessToken = async (accountId) => {
    await account.save();
 
     return account;
+
+}
+
+
+export const getValidGoogleAccessTokenService = async(accountId, userId) => {
+    const account = await SocialAccount.findOne({
+        _id:accountId,
+        userId,
+    }).select('+accessToken');
+
+    if(!account){
+        throw new ErrorHandler(404, "Connected social account not found")
+    }
+
+    if(account.status !== "connected"){
+        throw new ErrorHandler(400, "YouTube account is not connected. Please reconnect your account.")
+    }
+    const isTokenExpired =
+    !account.tokenExpiresAt ||
+    account.tokenExpiresAt.getTime() <= Date.now() + 5 * 60 * 1000;
+    if(isTokenExpired){
+        const updatedAccount = await refreshGoogleAccessToken(accountId, userId)
+
+        return decryptToken(updatedAccount.accessToken)
+    }
+
+    return decryptToken(account.accessToken)
 
 }
