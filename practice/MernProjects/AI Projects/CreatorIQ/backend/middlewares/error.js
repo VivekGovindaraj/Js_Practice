@@ -24,6 +24,16 @@ const errorMiddleware = (err, req, res, next) => {
         error = new ErrorHandler(409, `${field || "field"} already exists`)
     }
 
+
+    if (err.response?.data?.error) {
+    const statusCode = Number(err.code);
+
+    error = new ErrorHandler(
+        statusCode >= 400 && statusCode <= 599 ? statusCode : 502,
+        "Google API request failed"
+    );
+}
+
     const statusCode = error.statusCode || 500;
 
 

@@ -1,8 +1,9 @@
 import { generateGoogleAuthUrl, handleGoogleOAuthCallback } from "../services/googleOAuthService.js";
 import { saveYouTubeAccountService } from "../services/socialAccountService.js";
-import { getConnectedYouTubeChannelDetails, getYouTubeChannelDetails } from "../services/youtubeService.js";
+import { getConnectedYouTubeChannelDetails, getYouTubeChannelDetails, getYoutubeVideoService } from "../services/youtubeService.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ErrorHandler from "../utils/errorHandler.js";
+
 
 
 
@@ -49,4 +50,17 @@ export const getConnectedYouTubeChannel = asyncHandler(async(req,res,next) => {
         data: channelDetails
     })
 
+})
+
+
+export const getYoutubeVidoes = asyncHandler( async (req,res,next) => {
+    const {accountId} = req.params
+    const pageToken = req.query.pageToken || null
+    const vidoes = await getYoutubeVideoService( accountId, req.user._id, pageToken)
+
+    return res.status(200).json({
+        success: true,
+        message: "YouTube Vidoes Feteched successfully",
+        data:vidoes
+    })
 })

@@ -31,6 +31,8 @@ app.use('/api/v1/user', userRoutes)
 app.use('/api/v1/admin', adminRoutes)
 app.use('/api/v1/social', SocialAccountRoutes)
 
+
+
 if(process.env.NODE_ENV === "development"){
     app.use(morgan('dev'))
 }
