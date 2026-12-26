@@ -41,18 +41,3 @@ try {
   await mongoose.disconnect();
 }
 
-app.get("/test-google-error", (req, res, next) => {
-    const error = new Error("Google API test error");
-
-    error.code = 403;
-    error.response = {
-        status: 403,
-        data: {
-            error: {
-                message: "Forbidden"
-            }
-        }
-    };
-
-    next(error);
-});

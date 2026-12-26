@@ -63,3 +63,4 @@ export const validateDeActivationAccount = [
     .notEmpty()
     .withMessage('Current Password is requried')
 ]
+

@@ -6,4 +6,4 @@ const googleOAuthClient = new OAuth2Client(
     process.env.GOOGLE_REDIRECT_URI
 )
 
-export default googleOAuthClient
+export default googleOAuthClient;
