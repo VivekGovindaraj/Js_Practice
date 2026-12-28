@@ -3,6 +3,9 @@
   --primary: #6366f1;
   --primary-hover: #4f46e5;
   --primary-soft: #eef2ff;
+  --brand-logo-bg: #6366f1;
+--brand-logo-text: #ffffff;
+--brand-name-color: #0f172a;
   
   /* Backgrounds */
   --bg-main: #f8fafc;
@@ -16,6 +19,15 @@
 
   /* Borders */
   --border-color: #e2e8f0;
+
+  /* Sidebar - Light Theme */
+--sidebar-bg: #ffffff;
+--sidebar-text: #64748b;
+--sidebar-active: #6366f1;
+--sidebar-brand-text: #0f172a;
+--sidebar-hover: #f1f5f9;
+--sidebar-border: #e2e8f0;
+--sidebar-section-text: #94a3b8;
 
   /* Status */
   --success: #16a34a;
@@ -33,6 +45,9 @@
   --primary: #818cf8;
   --primary-hover: #6366f1;
   --primary-soft: #25264a;
+  --brand-logo-bg: #818cf8;
+--brand-logo-text: #0f172a;
+--brand-name-color: #f1f5f9;
 
   --bg-main: #0b1120;
   --bg-surface: #151e2e;
@@ -44,9 +59,14 @@
 
   --border-color: #293548;
 
-  --sidebar-bg: #080e1a;
-  --sidebar-text: #cbd5e1;
-  --sidebar-active: #818cf8;
+/* Sidebar - Dark Theme */
+--sidebar-bg: #080e1a;
+--sidebar-text: #cbd5e1;
+--sidebar-active: #818cf8;
+--sidebar-brand-text: #f1f5f9;
+--sidebar-hover: #1e293b;
+--sidebar-border: #293548;
+--sidebar-section-text: #8491a5;
 
   --success: #4ade80;
   --warning: #fbbf24;
