@@ -4,23 +4,24 @@ import { LayoutDashboard,  PlaySquare,
   Settings,
   UserRound,
 } from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 const Sidebar = () => {
   const navigation = [
     {
       title: "WORKSPACE",
       items: [
-        { label: "Dashboard", icon: LayoutDashboard },
-        { label: "YouTube", icon:  PlaySquare },
-        { label: "Analytics", icon: ChartNoAxesCombined },
-        { label: "AI Studio", icon: Sparkles },
+        { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
+        { label: "YouTube", icon:  PlaySquare, path:"/youtbe" },
+        { label: "Analytics", icon: ChartNoAxesCombined, path:"/analytics" },
+        { label: "AI Studio", icon: Sparkles, path:"/ai" },
       ],
     },
         {
             title: "PREFERENCES",
             items:[ 
-                {label:'Profile', icon: UserRound},
-                { label: "Settings", icon: Settings }
+                {label:'Profile', icon: UserRound, path: "/profile"},
+                { label: "Settings", icon: Settings, path: "/settings"}
             ]
         }
     ]
@@ -42,10 +43,10 @@ return (
                             section.items.map((item) => {
                                 const Icon = item.icon;
                                 return (
-                                    <button type="button" className="sidebar-link" key={item.label}>
+                                    <NavLink to={item.path} className="sidebar-link" key={item.label}>
                                         <Icon size={18}/>
                                         <span>{item.label}</span>
-                                    </button>
+                                    </NavLink>
                                 )
                             })
                         }

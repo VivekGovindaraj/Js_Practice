@@ -1,13 +1,14 @@
 import { LayoutDashboard, PlaySquare,ChartNoAxesCombined,Sparkles,UserRound,} from "lucide-react";
+import { NavLink } from "react-router-dom";
 
 
 const BottomNav = () => {
      const navigation = [
-        { label: "Home", icon: LayoutDashboard },
-        { label: "YouTube", icon: PlaySquare },
-        { label: "Analytics", icon: ChartNoAxesCombined },
-        { label: "AI Studio", icon: Sparkles },
-        { label: "Profile", icon: UserRound },
+        { label: "Home", icon: LayoutDashboard, path: "/dashboard" },
+        { label: "YouTube", icon: PlaySquare, path:"/youtube" },
+        { label: "Analytics", icon: ChartNoAxesCombined, path: "/analytics" },
+        { label: "AI Studio", icon: Sparkles, path:"/ai" },
+        { label: "Profile", icon: UserRound, path: "/profile" },
     ];
   return (
     <nav className="bottom-nav">
@@ -15,14 +16,14 @@ const BottomNav = () => {
         const Icon = item.icon;
 
         return (
-          <button
-            type="button"
-            className={`bottom-nav-item ${index === 0 ? "active" : ""}`}
+          <NavLink
+           to={item.path}
+            className={`bottom-nav-item `}
             key={item.label}
           >
             <Icon size={21} strokeWidth={2} />
             <span>{item.label}</span>
-          </button>
+          </NavLink>
         );
       })}
     </nav>
