@@ -6,34 +6,34 @@ const RecentVidoes = () => {
 
     const recentVideos = [
   {
-    id: 1,
+    videoId: 1,
     title: "How to Build a Modern MERN Stack Application",
     thumbnail: "https://placehold.co/120x70/1e293b/ffffff?text=MERN",
     views: "24.5K",
     likes: "1.2K",
     comments: "245",
     status: "Published",
-    date: "Dec 28, 2026",
+    publishedAt: "Dec 28, 2026",
   },
   {
-    id: 2,
+    videoId: 2,
     title: "React JS Complete Beginner Guide",
     thumbnail: "https://placehold.co/120x70/312e81/ffffff?text=React",
     views: "18.2K",
     likes: "980",
     comments: "156",
     status: "Published",
-    date: "Dec 26, 2026",
+    publishedAt: "Dec 26, 2026",
   },
   {
-    id: 3,
+    videoId: 3,
     title: "Node.js and Express REST API Tutorial",
     thumbnail: "https://placehold.co/120x70/14532d/ffffff?text=Node",
     views: "12.8K",
     likes: "760",
     comments: "98",
     status: "Processing",
-    date: "Dec 24, 2026",
+    publishedAt: "Dec 24, 2026",
   },
 ];
 
@@ -45,7 +45,7 @@ const RecentVidoes = () => {
                 <h3>Recent Vidoes</h3>
                 <p>Your latest published vidoes</p>
             </div>
-            <button type="button" className="view-all-button" onClick={() => navigate('/youtube/vidoes')}>View All</button>
+            <button type="button" className="view-all-button" onClick={() => navigate('/youtube/videos')}>View All</button>
         </div>
         <div className="table-responsive">
             <table className="table recent-videos-table">
@@ -61,16 +61,16 @@ const RecentVidoes = () => {
                 </thead>
                <tbody>
                     {recentVideos.map((video) => (
-                        <tr key={video.id}>
+                        <tr key={video.videoId}>
                         {/* 1. Video */}
                         <td>
                             <div className="video-info">
                             <img
                                 src={video.thumbnail}
-                                alt={video.title}
-                                className="video-thumbnail"
+                                alt={video.title} tabIndex={0}
+                                className="video-thumbnail"  onClick={() =>navigate(`/youtube/videos/${video.videoId}`)}
                             />
-                            <span className="video-title">
+                            <span className="video-title" onClick={() =>navigate(`/youtube/videos/${video.videoId}`)}>
                                 {video.title}
                             </span>
                             </div>
@@ -93,7 +93,7 @@ const RecentVidoes = () => {
                         </td>
 
                         {/* 6. Published */}
-                        <td>{video.date}</td>
+                        <td>{video.publishedAt}</td>
                         </tr>
                     ))}
                     </tbody>
