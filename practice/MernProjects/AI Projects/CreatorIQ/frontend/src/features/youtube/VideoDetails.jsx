@@ -2,7 +2,8 @@ import React from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {ArrowLeft, Eye, Heart,  MessageCircle, Share2} from 'lucide-react'
 import StatCard from '../../componenets/common/StatCard'
-
+import VideoAnalyticsChart from './VideoAnalyticsChart'
+import VideoEngagement from './VideoEngagement'
 
 const VideoDetails = () => {
     const {videoId}  = useParams();
@@ -36,14 +37,14 @@ const VideoDetails = () => {
             </div>
         </div>
 
-        <div className="video-details-stats mt-3">
+        <div className="video-details-stats mt-4">
             <StatCard title="Total Views" value="24.5k" change="+12.5% vs last month" icon={Eye} color="blue"/>
             <StatCard title="Likes" value="1.2K" change="+8.5% vs last month" icon={Heart} color="purple" />
             <StatCard title="Comments" value="245" change="+5.2% vs last month" icon={MessageCircle}  color="green"  />
              <StatCard title="Shares"  value="180"  change="+10.2% vs last month" icon={Share2}  color="orange"  />
         </div>
 
-        <div class="video-information-card mt-3">
+        <div className="video-information-card mt-4">
             <h3>Video Information</h3>
             <div className="video-information-content">
                 <div className="video-description">
@@ -74,6 +75,10 @@ const VideoDetails = () => {
             </div>
 
         </div>
+
+        <VideoAnalyticsChart/>
+
+        <VideoEngagement/>
          
     </section>
   )
