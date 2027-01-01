@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import 'bootstrap/dist/css/bootstrap.min.css';
 import './styles/variables.css'
 import './styles/global.css'
+import './styles/login.css'
 import App from './App.jsx'
 import { ThemeProvider } from './app/ThemeProvider.jsx';
 import {BrowserRouter} from 'react-router-dom'

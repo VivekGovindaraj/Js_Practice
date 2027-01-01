@@ -42,3 +42,15 @@ export const saveYouTubeAccountService = async (userId, channelDetails, tokens) 
 
   return account;
 }
+
+
+export const getConnectedYoutubeAccountService = async(userId,accountId) => {
+  const accounts = await SocialAccount.
+          findOne({userId, platform:"youtube", status:"connected", }).select("_id accontName userName platformAccountId status connectedAt ")
+
+  if(!accounts){
+    throw new ErrorHandler(404, "No connected youtne channel found for the user . please conect youtbe channel first")
+
+  }
+  return accounts
+}

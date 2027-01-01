@@ -12,7 +12,7 @@ const Sidebar = () => {
       title: "WORKSPACE",
       items: [
         { label: "Dashboard", icon: LayoutDashboard, path: "/dashboard" },
-        { label: "YouTube", icon:  PlaySquare, path:"/youtbe" },
+        { label: "YouTube", icon:  PlaySquare, path:"/youtube" },
         { label: "Analytics", icon: ChartNoAxesCombined, path:"/analytics" },
         { label: "AI Studio", icon: Sparkles, path:"/ai" },
       ],

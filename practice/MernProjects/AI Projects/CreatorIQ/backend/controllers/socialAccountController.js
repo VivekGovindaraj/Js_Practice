@@ -1,6 +1,6 @@
 import { generateGoogleAuthUrl, handleGoogleOAuthCallback } from "../services/googleOAuthService.js";
-import { saveYouTubeAccountService } from "../services/socialAccountService.js";
-import { getConnectedYouTubeChannelDetails, getYouTubeChannelDetails, getYoutubeVideoService , getYoutubeVideoDetailService } from "../services/youtubeService.js";
+import { saveYouTubeAccountService , getConnectedYoutubeAccountService} from "../services/socialAccountService.js";
+import { getConnectedYouTubeChannelDetails, getYouTubeChannelDetails, getYoutubeVideoService , getYoutubeVideoDetailService,  } from "../services/youtubeService.js";
 import asyncHandler from "../utils/asyncHandler.js";
 import ErrorHandler from "../utils/errorHandler.js";
 
@@ -39,6 +39,16 @@ export const youtubeCallback = asyncHandler(async (req,res) => {
         }
     })
 })
+
+export const getConnectedYoutubeAccounts = asyncHandler (async(req, res,next) => {
+    const accounts = await getConnectedYoutubeAccountService(req.user._id)
+    res.status(200).json({
+        scuccess:true,
+        message:"connected youtube accounts fetched successfully",
+        data:accounts
+    })
+})
+
 
 export const getConnectedYouTubeChannel = asyncHandler(async(req,res,next) => {
     const {accountId} = req.params;

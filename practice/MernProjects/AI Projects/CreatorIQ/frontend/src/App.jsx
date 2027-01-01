@@ -4,6 +4,7 @@ import { ThemeToggle } from './componenets/common/ThemeToggle'
 import MainLayout from './componenets/layout/MainLayout'
 import Dashboard from './features/dashboard/Dashboard'
 import VideoDetails from './features/youtube/VideoDetails'
+import Login from './features/auth/Login'
 
 
 
@@ -12,14 +13,19 @@ function App() {
 
   return (
    <>
-    <MainLayout>
       <Routes>
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
-        <Route path="/dashboard" element={<Dashboard />} />
-        <Route path="/youtube/videos/:videoId" element={<VideoDetails/>} />
+        <Route path="/login" element={<Login/>} />
+        <Route  element={<MainLayout/>}>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/login" element={<Login/>}/>
+          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/youtube/videos/:videoId" element={<VideoDetails/>} />
+          <Route path="/youtube" element={<h2>YouTube Workspace</h2>} />
+
+        </Route>
       </Routes>
       
-    </MainLayout>
+  
    </>
   )
 }

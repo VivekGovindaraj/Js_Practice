@@ -1,8 +1,9 @@
 import Sidebar from "./SideBar";
 import TopBar from "./TopBar";
 import BottomNav from "./BottomNav";
+import {Outlet} from "react-router-dom";
 
-const MainLayout = ({children}) => {
+const MainLayout = () => {
   return (
     <>
     <div className="app-layout">
@@ -12,7 +13,7 @@ const MainLayout = ({children}) => {
         <TopBar />
 
         <main className="main-content">
-          {children}
+          <Outlet />
         </main>
       </div>
 

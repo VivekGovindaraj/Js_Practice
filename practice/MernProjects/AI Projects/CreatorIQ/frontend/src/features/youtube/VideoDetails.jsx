@@ -1,13 +1,39 @@
-import React from 'react'
+import React, {useState, useEffect} from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import {ArrowLeft, Eye, Heart,  MessageCircle, Share2} from 'lucide-react'
 import StatCard from '../../componenets/common/StatCard'
 import VideoAnalyticsChart from './VideoAnalyticsChart'
 import VideoEngagement from './VideoEngagement'
-
+import {getConnectedYoutubeAccounts} from '../../services/youtubeService'
 const VideoDetails = () => {
     const {videoId}  = useParams();
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false)
+    const [accounts, setAccounts] = useState([]);
+    const [error, setError] = useState(null);
+
+    useEffect(() => {
+       
+            const fetchAccounts = async () => {
+                 try{
+                    setLoading(true);
+                     setError(null);
+                    const receivedAccounts = await getConnectedYoutubeAccounts();
+                    console.log("Received Accounts:", receivedAccounts);
+                    setAccounts(receivedAccounts?.data);
+                    setLoading(false);
+                 }   
+                catch(error){
+                
+                    setError(error.resposne?.data?.message ||"Failed to fetch connnected youtube accounts");
+                }finally{
+                    setLoading(false);
+                }
+            }
+      
+
+        fetchAccounts()
+    }, [])
   return (
     <section className="video-details-page">
         <div className="video-details-header">
@@ -18,6 +44,7 @@ const VideoDetails = () => {
                 </button>
                  <h2>Video Details</h2>
                     <p>View your video information and performance.</p>
+                    <span>{accounts}</span>
             </div>
         </div>
 
